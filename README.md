@@ -1,24 +1,50 @@
-# 表格转图表 Pro
+# Table to Chart Pro
 
-基于 Tauri 2 + Rust + Web 的桌面图表工具。
+Turn tables into polished charts — a cross-platform desktop charting tool built with **Tauri 2 + Rust + Vue 3 + ECharts**.
 
-## 本地运行
+Paste or import tabular data, pick a chart type, fine-tune series, axes and styles in a property-panel workspace, and export publication-ready images or PDF. Projects, templates and settings persist locally; everything runs offline on your machine.
+
+## Features
+
+- **Data workspace** — table editor with parsing, validation and built-in statistics
+- **Chart editing** — series, axis, style and behavior editors with live canvas preview
+- **Templates** — built-in template library plus your own saved templates
+- **Export** — PNG / SVG / PDF export for reports and slides
+- **Cross-platform** — Windows installer and iOS build from one codebase (Tauri 2)
+- **Quality gates** — typecheck, lint, unit tests (Vitest) and E2E tests (Playwright) in CI
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Shell | Tauri 2 (Rust) |
+| UI | Vue 3 + TypeScript + Vite |
+| Charts | ECharts 6 |
+| Export | jsPDF, SVG renderer |
+| Tests | Vitest, Playwright |
+| CI | GitHub Actions (Windows NSIS, iOS unsigned IPA, tagged releases) |
+
+## Run locally
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-## GitHub Actions
+## CI & releases
 
-- `Windows Build`：推送到 `main` 后验证并构建 Windows NSIS 安装包。
-- `iOS IPA Build`：推送到 `main` 或手动触发，尝试构建未签名 IPA。
-- `Release`：推送 `v*` 标签后创建 GitHub Release，附带 Windows 安装包、便携版、SHA-256 校验值、隐私说明和许可清单。
+- `Windows Build` — builds the Windows NSIS installer on push to `main`
+- `iOS IPA Build` — builds an unsigned IPA on push to `main` or manual trigger
+- `Release` — pushing a `v*` tag creates a GitHub Release with the Windows installer, portable build, SHA-256 checksums, privacy notes and third-party licenses
 
-## 发布
+To release: bump `version` in `package.json` (synced to `tauri.conf.json` at build time), update `CHANGELOG.md`, then tag, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
 
-1. 更新 `package.json` 中的版本号，构建时会自动同步到 `tauri.conf.json`。
-2. 更新 `CHANGELOG.md`。
-3. 创建并推送标签，例如 `git tag v1.0.0 && git push origin v1.0.0`。
+Windows code signing and iOS device signing require certificates and GitHub Secrets, which are not configured yet; the unsigned IPA is for build verification or later signing.
 
-Windows 代码签名和 iOS 真机签名需要证书与 GitHub Secrets，当前未配置。未签名 IPA 仅用于构建验证或后续签名。
+---
+
+# 表格转图表 Pro
+
+基于 Tauri 2 + Rust + Vue 3 + ECharts 的跨平台桌面图表工具：导入表格数据，选择图表类型，在属性面板工作区里调整系列、坐标轴与样式，导出 PNG / SVG / PDF。项目、模板与设置全部本地保存，离线可用。
+
+本地运行：`npm install && npm run tauri dev`
